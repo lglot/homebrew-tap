@@ -4,7 +4,7 @@ cask "translatekit" do
 
   url "https://github.com/lglot/TranslateKit/releases/download/v#{version}/TranslateKit.zip"
   name "TranslateKit"
-  desc "macOS menu bar app that adds Translate to your right-click context menu"
+  desc "Menu bar app that adds Translate to your right-click context menu"
   homepage "https://github.com/lglot/TranslateKit"
 
   livecheck do
@@ -15,8 +15,8 @@ cask "translatekit" do
   app "TranslateKit.app"
 
   zap trash: [
-    "~/Library/Preferences/com.translatekit.app.plist",
     "~/Library/Caches/com.translatekit.app",
+    "~/Library/Preferences/com.translatekit.app.plist",
   ]
 
   caveats <<~EOS
