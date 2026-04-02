@@ -2,10 +2,10 @@ cask "translatekit" do
   version "1.0.0"
   sha256 "05ac7595381e111ac5d85997a2c3d6512ac138ed6f2e823d9904773a04081103"
 
-  url "https://github.com/lglot/TranslateKit/releases/download/v#{version}/TranslateKit.zip"
+  url "https://github.com/lglot/translate-kit/releases/download/v#{version}/TranslateKit.zip"
   name "TranslateKit"
   desc "Menu bar app that adds Translate to your right-click context menu"
-  homepage "https://github.com/lglot/TranslateKit"
+  homepage "https://github.com/lglot/translate-kit"
 
   livecheck do
     url :url
