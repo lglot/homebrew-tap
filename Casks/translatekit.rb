@@ -1,16 +1,18 @@
 cask "translatekit" do
-  version "1.0.0"
-  sha256 "05ac7595381e111ac5d85997a2c3d6512ac138ed6f2e823d9904773a04081103"
+  version "2.0.0"
+  sha256 "24be685586368ec5fe3fb7e31b7d4fc40035bcdda7fc7f31bf7a74f7128cf3b3"
 
-  url "https://github.com/lglot/translate-kit/releases/download/v#{version}/TranslateKit.zip"
+  url "https://github.com/lglot/translate-kit/releases/download/v#{version}/TranslateKit-#{version}.zip"
   name "TranslateKit"
-  desc "Menu bar app that adds Translate to your right-click context menu"
+  desc "Instant translation in any app: hotkey replaces text in place, in both directions"
   homepage "https://github.com/lglot/translate-kit"
 
   livecheck do
     url :url
     strategy :github_latest
   end
+
+  depends_on macos: ">= :sequoia"
 
   app "TranslateKit.app"
 
@@ -20,9 +22,13 @@ cask "translatekit" do
   ]
 
   caveats <<~EOS
-    TranslateKit registers as a macOS Service.
-    After installation, log out and back in (or run:
+    Releases are not notarized yet: install with --no-quarantine,
+    or right-click the app and choose Open on first launch.
+
+    TranslateKit needs the Accessibility permission for the hotkeys
+    (System Settings > Privacy & Security > Accessibility).
+
+    The macOS Services appear after logging out and back in, or run:
       /System/Library/CoreServices/pbs -flush
-    ) to see "Translate with TranslateKit" in the Services menu.
   EOS
 end
